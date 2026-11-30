@@ -11,8 +11,8 @@ import re, sys, urllib.request, urllib.error
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://portfolio-rohit-joshi1.vercel.app").rstrip("/")
 UA = {"User-Agent": "Mozilla/5.0 (portfolio-verifier)"}
-PAGES = ["/", "/about/", "/projects/", "/contributions/", "/learning/", "/connect/"]
-ASSETS = ["/styles/main.css", "/js/content.js", "/js/render.js", "/js/challenge.js", "/js/idcard.js", "/js/dotgrid.js", "/js/herorun.js", "/js/skillgraph.js", "/assets/rohit-portrait.jpg", "/favicon.svg"]
+PAGES = ["/", "/about/", "/projects/", "/contributions/", "/learning/", "/connect/", "/transitions/"]
+ASSETS = ["/styles/main.css", "/js/content.js", "/js/transitions.js", "/js/render.js", "/js/challenge.js", "/js/idcard.js", "/js/dotgrid.js", "/js/herorun.js", "/js/skillgraph.js", "/assets/rohit-portrait.jpg", "/favicon.svg"]
 problems = []
 
 def get(url, method="GET"):

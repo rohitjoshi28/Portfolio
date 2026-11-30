@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const headerOk = safely("header", () => renderHeader(content.brand, content.navigation, page, isSubpage));
-  safely("footer", () => renderFooter(content.brand, content.connect?.social));
+  safely("footer", () => renderFooter(content.brand, content.connect?.social, isSubpage));
 
   const contentOk = safely("page content (" + page + ")", () => {
     switch (page) {
@@ -59,16 +59,19 @@ document.addEventListener("DOMContentLoaded", () => {
         renderAbout(content.about);
         break;
       case "contributions":
-        renderContributions(content.contributions);
+        renderContributions(content.contributions, content.learning);
         break;
       case "learning":
-        renderLearning(content.learning, content.contributions, resolveUrl("contributions", isSubpage));
+        renderLearning(content.learning);
         break;
       case "projects":
         renderProjects(content.projects);
         break;
       case "connect":
         renderConnect(content.connect, isSubpage);
+        break;
+      case "transitions":
+        // Handled directly by Motion Lab page
         break;
     }
   });
@@ -239,7 +242,7 @@ function renderHeader(brand, navigation, currentPage, isSubpage) {
   `;
 }
 
-function renderFooter(brand, social) {
+function renderFooter(brand, social, isSubpage) {
   const footerEl = document.getElementById("site-footer");
   if (!footerEl) return;
 
@@ -475,7 +478,7 @@ function renderAbout(about) {
   `;
 }
 
-function renderLearning(learning, contributions, contributionsHref) {
+function renderLearning(learning) {
   const contentEl = document.getElementById("learning-content");
   if (!contentEl || !learning) return;
 
@@ -503,15 +506,6 @@ function renderLearning(learning, contributions, contributionsHref) {
 
   contentEl.innerHTML = `
     <div class="learning-categories-stack">
-      <section class="learning-category-card reveal-on-scroll" id="skill-graph-section">
-        <div class="category-masthead">
-          <div class="category-label">EVIDENCE MAP</div>
-          <h2 class="category-title">Skills and the PRs behind them</h2>
-          <p class="category-desc">Each skill connects to the pull requests that show it. Select a pull request to open its card.</p>
-        </div>
-        <div id="skill-graph-root"></div>
-      </section>
-
       <section class="learning-category-card reveal-on-scroll" id="skills-used">
         <div class="category-masthead">
           <div class="category-label">USED</div>
@@ -539,17 +533,9 @@ function renderLearning(learning, contributions, contributionsHref) {
       </section>
     </div>
   `;
-
-  const graphRoot = document.getElementById("skill-graph-root");
-  const graphOk = graphRoot && typeof window.initSkillGraph === "function" &&
-    window.initSkillGraph(graphRoot, learning, contributions, contributionsHref);
-  if (!graphOk) {
-    const section = document.getElementById("skill-graph-section");
-    if (section) section.remove();
-  }
 }
 
-function renderContributions(data) {
+function renderContributions(data, learning) {
   const contentEl = document.getElementById("contributions-content");
   if (!contentEl || !data) return;
 
@@ -625,12 +611,32 @@ function renderContributions(data) {
     `;
   }).join("");
 
+  const mapHtml = `
+    <section class="learning-category-card contrib-map reveal-on-scroll" id="skill-graph-section" aria-label="Evidence map">
+      <div class="category-masthead">
+        <div class="category-label">EVIDENCE MAP</div>
+        <h2 class="category-title">Skills and the PRs behind them</h2>
+        <p class="category-desc">Each skill connects to the pull requests that show it. Select a pull request to jump to its card below.</p>
+      </div>
+      <div id="skill-graph-root"></div>
+    </section>
+  `;
+
   contentEl.innerHTML = `
     ${overviewHtml}
+    ${mapHtml}
     <div class="projects-stack contributions-stack">
       ${cardsHtml}
     </div>
   `;
+
+  const graphRoot = document.getElementById("skill-graph-root");
+  const graphOk = graphRoot && learning && typeof window.initSkillGraph === "function" &&
+    window.initSkillGraph(graphRoot, learning, data, "");
+  if (!graphOk) {
+    const mapSection = document.getElementById("skill-graph-section");
+    if (mapSection) mapSection.remove();
+  }
 
   const toggleBtn = document.getElementById("contrib-toggle-all");
   if (toggleBtn) {
@@ -778,7 +784,20 @@ function renderConnect(connect, isSubpage) {
   }).join("");
 
   contentEl.innerHTML = `
-    <div class="idcard-root" id="idcard-root"></div>
+    <div class="contact-intro">
+      <div class="idcard-root" id="idcard-root"></div>
+      ${connect.intro ? `
+      <div class="contact-intro-text reveal-on-scroll">
+        <h2 class="contact-intro-title">${escapeHtml(connect.intro.title)}</h2>
+        <p class="contact-intro-lead">${escapeHtml(connect.intro.lead)}</p>
+        <ul class="bullet-list">
+          ${(connect.intro.reasons || []).map(t => `
+            <li class="bullet-item"><span class="bullet-arrow" aria-hidden="true">→</span><span>${escapeHtml(t)}</span></li>
+          `).join("")}
+        </ul>
+        <p class="contact-intro-closing">${escapeHtml(connect.intro.closing)}</p>
+      </div>` : ""}
+    </div>
     <div class="connect-channels-grid">
       ${profileTiles}
     </div>
@@ -903,6 +922,10 @@ function isInternalDocumentLink(anchor) {
 }
 
 function initPageTransitions() {
+  if (window.PortfolioTransitions) {
+    // Handled by js/transitions.js
+    return;
+  }
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented) return;
     if (event.button !== 0) return;

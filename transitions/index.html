@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Portfolio Transitions — Rohit Joshi</title>
+  <meta name="description" content="Five distinct motion directions for Rohit Joshi's portfolio: Split-page Reveal, Terminal Route, Title Decode, Iris Portal, and Digital Glitch.">
+  <meta name="author" content="Rohit Joshi">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Selected Portfolio Transitions — Rohit Joshi">
+  <meta property="og:description" content="Five distinct motion directions for my portfolio. Preview interactions and test live routes.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rohit Joshi">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <!-- Google Fonts: Fraunces, Inter, JetBrains Mono, DM Mono, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="transitions">
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Global Header -->
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" class="page-wrapper container">
+    <header class="lab-header">
+      <div class="lab-eyebrow">PORTFOLIO MOTION STUDY / 2026</div>
+      <div class="lab-title-row">
+        <div>
+          <h1>Transitions I <span style="color:var(--accent-terracotta, #c87d63)">actually</span> like.</h1>
+          <p>Five distinct motion directions for my portfolio. Click replay on each to preview the interaction, compare their character, or test live on an actual portfolio route.</p>
+        </div>
+        <div class="lab-counter">RJ — MOTION LAB / 05</div>
+      </div>
+    </header>
+
+    <div class="lab-grid">
+      <!-- Card 01: Split-page Reveal -->
+      <section class="lab-card">
+        <div class="lab-cardtop">
+          <h2>Split-page Reveal</h2>
+          <span class="lab-number">01</span>
+        </div>
+        <p class="lab-desc">Two panels slide together, briefly hold, then part to reveal the destination. Quiet, editorial, deliberate.</p>
+        <div class="lab-stage split" id="split-stage">
+          <div class="mini">
+            <div class="dotgrid-bg"></div>
+            <div class="nav">
+              <span>RJ / PORTFOLIO</span>
+              <span>ABOUT · PROJECTS</span>
+            </div>
+            <div class="hero">Building my way<br>into <em>software.</em></div>
+            <div class="foot">01 — CURRENT CHAPTER</div>
+          </div>
+          <div class="panels">
+            <div class="panel left"></div>
+            <div class="panel right"></div>
+          </div>
+          <div class="label">NEXT CHAPTER</div>
+        </div>
+        <div class="lab-controls">
+          <span class="lab-hint">TWIN-PANEL REVEAL</span>
+          <div class="lab-btn-group">
+            <button type="button" class="lab-btn" onclick="playSplit()">Replay ↺</button>
+            <button type="button" class="lab-btn lab-btn-primary" onclick="testLiveRoute('../about/', 'split')">Try on /about/ ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 02: Terminal Route -->
+      <section class="lab-card">
+        <div class="lab-cardtop">
+          <h2>Terminal Route</h2>
+          <span class="lab-number">02</span>
+        </div>
+        <p class="lab-desc">A route command appears, progress fills, and the current page clears—as if navigating through a terminal.</p>
+        <div class="lab-stage terminal" id="terminal-stage">
+          <div class="mini">
+            <div class="dotgrid-bg"></div>
+            <div class="nav">
+              <span>RJ / PORTFOLIO</span>
+              <span>ABOUT · PROJECTS</span>
+            </div>
+            <div class="hero">Building my way<br>into <em>software.</em></div>
+            <div class="foot">02 — ROUTE EXECUTION</div>
+          </div>
+          <div class="terminalbox">
+            <div>$ route --to /projects <span style="color:var(--accent-terracotta, #c87d63)">_</span></div>
+            <div class="progress"></div>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <span class="lab-hint">COMMAND-LINE ROUTING</span>
+          <div class="lab-btn-group">
+            <button type="button" class="lab-btn" onclick="playTerminal()">Replay ↺</button>
+            <button type="button" class="lab-btn lab-btn-primary" onclick="testLiveRoute('../projects/', 'terminal')">Try on /projects/ ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 03: Title Decode -->
+      <section class="lab-card">
+        <div class="lab-cardtop">
+          <h2>Title Decode</h2>
+          <span class="lab-number">03</span>
+        </div>
+        <p class="lab-desc">The destination title resolves from left to right, then an underline draws in. Clean and typography-led.</p>
+        <div class="lab-stage decode" id="decode-stage">
+          <div class="mini">
+            <div class="dotgrid-bg"></div>
+            <div class="nav">
+              <span>RJ / PORTFOLIO</span>
+              <span>ABOUT · PROJECTS</span>
+            </div>
+            <div class="hero">Building my way<br>into <em>software.</em></div>
+            <div class="foot">03 — TEXT RESOLUTION</div>
+          </div>
+          <div class="decode-title">Learning &amp; Skills</div>
+          <div class="underline"></div>
+        </div>
+        <div class="lab-controls">
+          <span class="lab-hint">LETTER-BY-LETTER RESOLUTION</span>
+          <div class="lab-btn-group">
+            <button type="button" class="lab-btn" onclick="playDecode()">Replay ↺</button>
+            <button type="button" class="lab-btn lab-btn-primary" onclick="testLiveRoute('../learning/', 'decode')">Try on /learning/ ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 04: Iris Portal -->
+      <section class="lab-card">
+        <div class="lab-cardtop">
+          <h2>Iris Portal</h2>
+          <span class="lab-number">04</span>
+        </div>
+        <p class="lab-desc">A circular portal grows from the center and overtakes the viewport. The most immersive of the five.</p>
+        <div class="lab-stage iris" id="iris-stage">
+          <div class="mini">
+            <div class="dotgrid-bg"></div>
+            <div class="nav">
+              <span>RJ / PORTFOLIO</span>
+              <span>ABOUT · PROJECTS</span>
+            </div>
+            <div class="hero">Building my way<br>into <em>software.</em></div>
+            <div class="foot">04 — PORTAL EXPANSION</div>
+          </div>
+          <div class="irisdisc"></div>
+        </div>
+        <div class="lab-controls">
+          <span class="lab-hint">CIRCULAR EXPANSION</span>
+          <div class="lab-btn-group">
+            <button type="button" class="lab-btn" onclick="playIris()">Replay ↺</button>
+            <button type="button" class="lab-btn lab-btn-primary" onclick="testLiveRoute('../connect/', 'iris')">Try on /connect/ ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 05: Digital Glitch -->
+      <section class="lab-card">
+        <div class="lab-cardtop">
+          <h2>Digital Glitch</h2>
+          <span class="lab-number">05</span>
+        </div>
+        <p class="lab-desc">A brief signal break, offset fragments, and a sharp reset. More expressive; best used sparingly.</p>
+        <div class="lab-stage glitch" id="glitch-stage">
+          <div class="mini">
+            <div class="dotgrid-bg"></div>
+            <div class="nav">
+              <span>RJ / PORTFOLIO</span>
+              <span>ABOUT · PROJECTS</span>
+            </div>
+            <div class="hero">Building my way<br>into <em>software.</em></div>
+            <div class="foot">05 — SIGNAL INTERRUPTION</div>
+          </div>
+          <div class="glitchlayer">Contributions // Contributions</div>
+        </div>
+        <div class="lab-controls">
+          <span class="lab-hint">FRAGMENT + RECONSTRUCT</span>
+          <div class="lab-btn-group">
+            <button type="button" class="lab-btn" onclick="playGlitch()">Replay ↺</button>
+            <button type="button" class="lab-btn lab-btn-primary" onclick="testLiveRoute('../contributions/', 'glitch')">Try on /contributions/ ↗</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+
+  <!-- Scripts -->
+  <script src="../js/content.js"></script>
+  <script src="../js/dotgrid.js"></script>
+  <script src="../js/transitions.js"></script>
+  <script src="../js/render.js"></script>
+
+  <script>
+    function resetStage(el) {
+      if (!el) return;
+      el.classList.remove('run');
+      void el.offsetWidth;
+    }
+
+    function playSplit() {
+      const e = document.getElementById('split-stage');
+      resetStage(e);
+      e.classList.add('run');
+      setTimeout(() => e && e.classList.remove('run'), 1800);
+    }
+
+    function playTerminal() {
+      const e = document.getElementById('terminal-stage');
+      resetStage(e);
+      e.classList.add('run');
+      setTimeout(() => e && e.classList.remove('run'), 1700);
+    }
+
+    function playDecode() {
+      const e = document.getElementById('decode-stage');
+      resetStage(e);
+      e.classList.add('run');
+      setTimeout(() => e && e.classList.remove('run'), 1900);
+    }
+
+    function playIris() {
+      const e = document.getElementById('iris-stage');
+      resetStage(e);
+      e.classList.add('run');
+      setTimeout(() => e && e.classList.remove('run'), 1600);
+    }
+
+    function playGlitch() {
+      const e = document.getElementById('glitch-stage');
+      resetStage(e);
+      e.classList.add('run');
+      setTimeout(() => e && e.classList.remove('run'), 2000);
+    }
+
+    function testLiveRoute(destination, forcedType) {
+      if (window.PortfolioTransitions && window.PortfolioTransitions.navigate) {
+        window.PortfolioTransitions.navigate(destination, forcedType);
+      } else {
+        window.location.assign(destination);
+      }
+    }
+  </script>
+</body>
+</html>

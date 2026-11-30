@@ -723,6 +723,17 @@ window.PORTFOLIO_CONTENT = {
   connect: {
     title: "Contact",
     // Contact card (js/idcard.js). The photo is a native-resolution crop, saved near-lossless with metadata removed.
+    // Text shown beside the card. Keep it consistent with the About page (goals) and the Contributions page.
+    intro: {
+      title: "Let's talk.",
+      lead: "I'm a first-year student and I'm happy to hear from you about:",
+      reasons: [
+        "Feedback on my S&AI pull requests",
+        "Open-source and project collaboration",
+        "Internships in AI/ML and software engineering"
+      ],
+      closing: "Email, GitHub, or LinkedIn all reach me."
+    },
     idCard: {
       photo: "assets/rohit-portrait.jpg",
       photoAlt: "Portrait of Rohit Joshi",

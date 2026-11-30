@@ -13,13 +13,15 @@ Live site: https://portfolio-rohit-joshi1.vercel.app
 | Contributions | `contributions/` | S&AI ML-CaPsule pull requests |
 | Learning & Skills | `learning/` | Skills with evidence, current learning, next direction |
 | Contact | `connect/` | Email, GitHub, LinkedIn |
+| Motion Lab | `transitions/` | 5 motion directions & transitions study |
 
 ## How it works
 A static site with no build step and no framework.
 
 - `js/content.js` is the single source of truth: all page text lives in `window.PORTFOLIO_CONTENT`.
 - `js/render.js` reads `document.body.dataset.page`, then builds the header, footer and that page's HTML from the content. Text is escaped before it is inserted into the DOM.
-- Small self-contained modules, each loaded only where used: `js/challenge.js` (home game), `js/herorun.js` (hero headline), `js/dotgrid.js` (background, all pages), `js/skillgraph.js` (Learning & Skills), `js/idcard.js` (Contact card). `assets/` holds the portrait.
+- `js/transitions.js` handles page transitions across routes (Split-page Reveal, Terminal Route, Title Decode, Iris Portal, and Digital Glitch) with persistent user preference and `prefers-reduced-motion` compliance.
+- Small self-contained modules, each loaded only where used: `js/challenge.js` (home game), `js/herorun.js` (hero headline), `js/dotgrid.js` (background, all pages), `js/skillgraph.js` (Contributions evidence map), `js/idcard.js` (Contact card). `assets/` holds the portrait.
 - `styles/main.css` holds every style, built on CSS custom properties (colours, type scale, spacing).
 - Each page is a small HTML shell with a `data-page` attribute and a container the renderer fills.
 
